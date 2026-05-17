@@ -1,0 +1,650 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+#app {
+    min-height: 100vh;
+}
+
+.screen {
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 登录界面 */
+.login-container {
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 80px 20px;
+    text-align: center;
+    color: white;
+}
+
+.login-container h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 40px;
+}
+
+.login-form {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.login-form input {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.login-form input:focus {
+    border-color: #667eea;
+}
+
+.login-form button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.login-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* 主界面 */
+.top-bar {
+    background: rgba(255,255,255,0.95);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-rank {
+    font-size: 1.5rem;
+}
+
+.user-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.user-elo {
+    background: #667eea;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+}
+
+.tabs {
+    display: flex;
+    gap: 5px;
+}
+
+.tab-btn {
+    padding: 8px 20px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1rem;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+.tab-btn.active {
+    background: #667eea;
+    color: white;
+}
+
+.tab-btn:hover:not(.active) {
+    background: #f0f0f0;
+}
+
+.content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+.tab-content {
+    display: none;
+    background: rgba(255,255,255,0.95);
+    border-radius: 15px;
+    padding: 30px;
+    min-height: 500px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.lobby-layout {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 30px;
+}
+
+.lobby-left h2,
+.lobby-right h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.create-room {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.create-room label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.create-room select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.refresh {
+    cursor: pointer;
+    font-size: 1rem;
+    margin-left: 10px;
+    animation: spin 2s linear infinite;
+    animation-play-state: paused;
+}
+
+.refresh:hover {
+    animation-play-state: running;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.rooms-list,
+.games-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.room-card,
+.game-card {
+    background: #f8f9fa;
+    padding: 15px 20px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.room-card:hover,
+.game-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.room-info {
+    flex: 1;
+}
+
+.room-game-type {
+    font-weight: 600;
+    color: #667eea;
+}
+
+.room-players {
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 3px;
+}
+
+.room-status {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+}
+
+.room-status.waiting {
+    background: #d4edda;
+    color: #155724;
+}
+
+.room-status.playing {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.join-btn,
+.watch-btn,
+.replay-btn {
+    padding: 8px 15px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: background 0.3s;
+}
+
+.join-btn:hover,
+.watch-btn:hover,
+.replay-btn:hover {
+    background: #5568d3;
+}
+
+.watch-btn {
+    background: #28a745;
+}
+
+.watch-btn:hover {
+    background: #218838;
+}
+
+.replay-btn {
+    background: #ffc107;
+    color: #333;
+}
+
+.replay-btn:hover {
+    background: #e0a800;
+}
+
+.empty-tip {
+    text-align: center;
+    color: #999;
+    padding: 40px;
+}
+
+/* 排行榜 */
+.leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.leaderboard-item {
+    display: grid;
+    grid-template-columns: 50px 50px 1fr auto auto;
+    align-items: center;
+    padding: 12px 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    gap: 15px;
+}
+
+.leaderboard-item.top-1 {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+.leaderboard-item.top-2 {
+    background: linear-gradient(135deg, #e0e5ec 0%, #c9d0da 100%);
+}
+
+.leaderboard-item.top-3 {
+    background: linear-gradient(135deg, #e6d3b3 0%, #d4b896 100%);
+}
+
+.rank-number {
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.rank-icon {
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.player-name-col {
+    font-weight: 500;
+}
+
+.player-stats {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.player-elo-col {
+    font-weight: bold;
+    color: #667eea;
+}
+
+/* 游戏界面 */
+.game-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 30px;
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.game-info {
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 15px;
+    height: fit-content;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: #667eea;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 5px 0;
+    margin-bottom: 15px;
+}
+
+.back-btn:hover {
+    text-decoration: underline;
+}
+
+#game-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.players-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.player-card {
+    flex: 1;
+    text-align: center;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.player-card.active {
+    background: #e3f2fd;
+    border: 2px solid #667eea;
+}
+
+.player-card .player-name {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.player-card .player-piece {
+    font-size: 1.5rem;
+}
+
+.vs {
+    padding: 0 15px;
+    font-weight: bold;
+    color: #999;
+}
+
+.game-status {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#turn-indicator {
+    display: inline-block;
+    padding: 8px 20px;
+    background: #667eea;
+    color: white;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.spectators {
+    display: block;
+    margin-top: 10px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.game-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.control-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+}
+
+#restart-btn {
+    background: #28a745;
+    color: white;
+}
+
+#restart-btn:hover {
+    background: #218838;
+}
+
+#replay-btn {
+    background: #ffc107;
+    color: #333;
+}
+
+#replay-btn:hover {
+    background: #e0a800;
+}
+
+.replay-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.replay-controls button {
+    padding: 8px 15px;
+    border: none;
+    background: #667eea;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.replay-controls button:hover {
+    background: #5568d3;
+}
+
+.replay-controls button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+#move-count {
+    font-weight: 500;
+    min-width: 50px;
+    text-align: center;
+}
+
+.board-container {
+    background: rgba(255,255,255,0.95);
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 600px;
+}
+
+#game-canvas {
+    max-width: 100%;
+    max-height: 700px;
+    cursor: pointer;
+}
+
+/* 模态框 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    animation: modalIn 0.3s;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-content h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.modal-content p {
+    margin-bottom: 25px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.modal-buttons button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+#modal-confirm {
+    background: #667eea;
+    color: white;
+}
+
+#modal-confirm:hover {
+    background: #5568d3;
+}
+
+#modal-cancel {
+    background: #e0e0e0;
+    color: #333;
+}
+
+#modal-cancel:hover {
+    background: #d0d0d0;
+}
+
+@media (max-width: 900px) {
+    .lobby-layout {
+        grid-template-columns: 1fr;
+    }
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+    .leaderboard-item {
+        grid-template-columns: 30px 30px 1fr auto;
+    }
+    .leaderboard-item .player-stats {
+        display: none;
+    }
+}

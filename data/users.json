@@ -1,0 +1,26 @@
+{
+  "e83d6532": {
+    "username": "test",
+    "elo": 1200,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "created_at": 1779000767.184609
+  },
+  "4f722b26": {
+    "username": "testplayer",
+    "elo": 1200,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "created_at": 1779003273.969007
+  },
+  "20a53795": {
+    "username": "testuser",
+    "elo": 1200,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "created_at": 1779003929.268735
+  }
+}
